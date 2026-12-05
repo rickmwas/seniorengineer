@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" fill="none">
+  <rect width="1480" height="1000" fill="#0B0C0F"/>
+  <rect x="48" y="48" width="1384" height="904" rx="24" fill="#111217" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+  <rect x="48" y="48" width="1384" height="84" rx="24" fill="#15171D"/>
+  <rect x="48" y="108" width="1384" height="24" fill="#15171D"/>
+  <line x1="48" y1="132" x2="1432" y2="132" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="96" cy="90" r="10" fill="#A3C9B4"/>
+  <text x="124" y="98" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">KilimoIQ · Post-Harvest Intake</text>
+  <rect x="1164" y="68" width="224" height="44" rx="22" fill="rgba(163,201,180,0.14)" stroke="rgba(163,201,180,0.35)" stroke-width="1.5"/>
+  <text x="1194" y="97" fill="#A3C9B4" font-family="ui-monospace, monospace" font-size="17">LOW BANDWIDTH</text>
+
+  <!-- 3 workflow cards -->
+  <rect x="92" y="180" width="400" height="320" rx="18" fill="#0E0F13" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+  <text x="128" y="236" fill="#777D87" font-family="ui-monospace, monospace" font-size="16">01 · HARVEST LOT</text>
+  <text x="128" y="286" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="600">420 kg</text>
+  <text x="128" y="330" fill="#A1A6AF" font-family="system-ui, -apple-system, sans-serif" font-size="20">Smallholder intake</text>
+  <rect x="128" y="396" width="328" height="60" rx="12" fill="#161820"/>
+  <text x="152" y="434" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="17">Moisture: 13.2% · Pass</text>
+
+  <rect x="540" y="180" width="400" height="320" rx="18" fill="#0E0F13" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+  <text x="576" y="236" fill="#777D87" font-family="ui-monospace, monospace" font-size="16">02 · GRADE TIER</text>
+  <text x="576" y="286" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="600">Grade A</text>
+  <text x="576" y="330" fill="#A1A6AF" font-family="system-ui, -apple-system, sans-serif" font-size="20">Standardised lot pricing</text>
+  <rect x="576" y="396" width="328" height="60" rx="12" fill="#161820"/>
+  <text x="600" y="434" fill="#A3C9B4" font-family="ui-monospace, monospace" font-size="17">Ready for buyer match</text>
+
+  <rect x="988" y="180" width="400" height="320" rx="18" fill="#0E0F13" stroke="rgba(239,63,104,0.4)" stroke-width="2"/>
+  <text x="1024" y="236" fill="#777D87" font-family="ui-monospace, monospace" font-size="16">03 · BUYER MATCH</text>
+  <text x="1024" y="286" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="600">Direct Dispatch</text>
+  <text x="1024" y="330" fill="#A1A6AF" font-family="system-ui, -apple-system, sans-serif" font-size="20">Cooperative pickup scheduled</text>
+  <rect x="1024" y="396" width="328" height="60" rx="30" fill="#EF3F68"/>
+  <text x="1104" y="434" fill="#050506" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">Confirm Dispatch</text>
+
+  <!-- Bottom list -->
+  <rect x="92" y="544" width="1296" height="340" rx="18" fill="#0E0F13" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+  <text x="132" y="606" fill="#777D87" font-family="ui-monospace, monospace" font-size="16">RECENT FIELD LOTS (SYNTHETIC PROTOTYPE)</text>
+  <text x="132" y="672" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="20">LOT-104   Maize · 420 kg   Grade A   Matched: Regional Mill</text>
+  <line x1="132" y1="706" x2="1348" y2="706" stroke="rgba(255,255,255,0.07)"/>
+  <text x="132" y="758" fill="#A1A6AF" font-family="ui-monospace, monospace" font-size="20">LOT-105   Beans · 280 kg   Grade B   Pending Aggregation</text>
+  <line x1="132" y1="792" x2="1348" y2="792" stroke="rgba(255,255,255,0.07)"/>
+  <text x="132" y="844" fill="#A1A6AF" font-family="ui-monospace, monospace" font-size="20">LOT-106   Maize · 510 kg   Grade A   Queued Offline</text>
+</svg>

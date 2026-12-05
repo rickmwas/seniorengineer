@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -38,17 +39,13 @@ const NOTES = [
 export default function NotesPage() {
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>NOTES</p>
-        <h1 className={styles.title}>
-          <span>Engineering notes.</span>{" "}
-          <span className={styles.muted}>Short, grounded write-ups.</span>
-        </h1>
-        <p className={styles.lead}>
-          Brief explanations of technical decisions, system boundaries, and
-          lessons from building software under real constraints.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="NOTES"
+        title="Engineering notes."
+        titleMuted="Short, grounded write-ups."
+        lead="Brief explanations of technical decisions, system boundaries, and lessons from building software under real constraints."
+        backgroundImage="/assets/hero-desk.jpg"
+      />
 
       <ul className={styles.list}>
         {NOTES.map((note) => (

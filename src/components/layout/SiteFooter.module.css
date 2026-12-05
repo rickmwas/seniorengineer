@@ -43,3 +43,20 @@
 .link:hover {
   color: var(--color-text);
 }
+
+.guideLink {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: var(--text-supporting);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.guideLink:hover {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent);
+}

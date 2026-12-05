@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskGuideButton } from "@/components/guide/AskGuideButton";
+import { PageHero } from "@/components/layout/PageHero";
 import { StatusLabel } from "@/components/evidence/StatusLabel";
 import { SystemDiagram } from "@/components/evidence/SystemDiagram";
 import { PROJECTS } from "@/content/projects";
@@ -18,17 +20,25 @@ export default function WorkIndexPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>WORK INDEX</p>
-        <h1 className={styles.title}>
-          <span>Selected projects.</span>{" "}
-          <span className={styles.muted}>Depth over volume.</span>
-        </h1>
-        <p className={styles.lead}>
-          Projects covering maternal health offline sync, smallholder
-          agriculture workflows, and payment state systems.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="WORK INDEX"
+        title="Selected projects."
+        titleMuted="Depth over volume."
+        lead="Projects covering maternal health offline sync, smallholder agriculture workflows, and payment state systems."
+        backgroundImage="/assets/hero-workspace.jpg"
+        actions={
+          <>
+            <AskGuideButton
+              className="pill-primary"
+              label="Tour strongest work"
+              prompt="Show me the strongest engineering work"
+            />
+            <Link href="/work/totoafya" className="pill-ghost">
+              Open TotoAfya →
+            </Link>
+          </>
+        }
+      />
 
       {flagship && (
         <article className={styles.flagship}>

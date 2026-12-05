@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AskGuideButton } from "@/components/guide/AskGuideButton";
+import { PageHero } from "@/components/layout/PageHero";
 import { DecisionRecordCard } from "@/components/evidence/DecisionRecordCard";
 import { StatusLabel } from "@/components/evidence/StatusLabel";
 import { SystemDiagram } from "@/components/evidence/SystemDiagram";
@@ -50,16 +52,39 @@ export default async function ProjectDossierPage({ params }: DossierPageProps) {
 
   return (
     <article className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <div className={styles.breadcrumb}>
-          <Link href="/">← Overview</Link>
-          <span className="mono-label">PROJECT DOSSIER / {project.id.toUpperCase()}</span>
-          <StatusLabel status={project.status} />
-        </div>
+      <PageHero
+        breadcrumb={
+          <>
+            <Link href="/work">← Work</Link>
+            <span className="mono-label">PROJECT DOSSIER / {project.id.toUpperCase()}</span>
+            <StatusLabel status={project.status} />
+          </>
+        }
+        title={project.name}
+        lead={project.summary}
+        actions={
+          <AskGuideButton
+            className="pill-primary"
+            label={`Ask about ${project.name}`}
+            prompt={`Walk me through ${project.name}`}
+          />
+        }
+        visual={
+          <img
+            src={`/assets/${project.id}.jpg`}
+            alt={`${project.name} preview`}
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 10",
+              objectFit: "cover",
+              borderRadius: "var(--radius-media)",
+              border: "1px solid var(--color-line)",
+            }}
+          />
+        }
+      />
 
-        <h1 className={styles.title}>{project.name}</h1>
-        <p className={styles.summary}>{project.summary}</p>
-
+      <div className={styles.header}>
         {/* Fact strip: only confirmed or explicitly marked fields */}
         <dl className={styles.factStrip}>
           <div className={styles.factItem}>
@@ -83,7 +108,7 @@ export default async function ProjectDossierPage({ params }: DossierPageProps) {
             <dd>{project.visibility.toUpperCase()}</dd>
           </div>
         </dl>
-      </header>
+      </div>
 
       <div className={styles.layout}>
         <aside className={styles.sidebar} aria-label="Dossier index">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskGuideButton } from "@/components/guide/AskGuideButton";
+import { PageHero } from "@/components/layout/PageHero";
 import { CAPABILITY_DIMENSIONS, PROFILE } from "@/content/profile";
 import styles from "./page.module.css";
 
@@ -25,16 +27,25 @@ export default function AboutPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>ABOUT &amp; CONTACT</p>
-        <h1 className={styles.title}>
-          <span>{PROFILE.name}.</span>{" "}
-          <span className={styles.muted}>Software Engineer &amp; Technical Lead.</span>
-        </h1>
-        <p className={styles.lead}>
-          {PROFILE.supportingStatement}
-        </p>
-      </header>
+      <PageHero
+        eyebrow="ABOUT & CONTACT"
+        title={`${PROFILE.name}.`}
+        titleMuted="Software Engineer & Technical Lead."
+        lead={PROFILE.supportingStatement}
+        backgroundImage="/assets/hero-desk.jpg"
+        actions={
+          <>
+            <AskGuideButton
+              className="pill-primary"
+              label="Ask about leadership"
+              prompt="How have I led teams?"
+            />
+            <Link href="/work" className="pill-ghost">
+              Explore work →
+            </Link>
+          </>
+        }
+      />
 
       <div className={styles.grid}>
         <section className={styles.card} aria-labelledby="focus-areas">

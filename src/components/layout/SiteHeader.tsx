@@ -3,20 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useGuide } from "@/components/guide/GuideContext";
 import { PROFILE } from "@/content/profile";
 import styles from "./SiteHeader.module.css";
 
 const NAV_ITEMS = [
   { label: "Work", href: "/work", matchPrefix: "/work" },
-  { label: "Engineering", href: "/engineering", matchPrefix: "/engineering" },
-  { label: "Team", href: "/team", matchPrefix: "/team" },
-  { label: "Notes", href: "/notes", matchPrefix: "/notes" },
-  { label: "OS Mode", href: "/os", matchPrefix: "/os" },
-  { label: "Contact", href: "/about", matchPrefix: "/about" },
+  { label: "About", href: "/about", matchPrefix: "/about" },
+  { label: "Contact", href: "/#contact", matchPrefix: "/#contact" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { openGuide } = useGuide();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -37,44 +36,54 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.brand}>
-          <Link href="/" className={styles.wordmark}>
-            <span className={styles.monogram} aria-hidden="true">
-              {PROFILE.monogram}
-            </span>
-            <span className={styles.name}>ERICK MWANGI</span>
-          </Link>
-          <span className={styles.descriptor}>{PROFILE.roleLabel}</span>
+        <Link href="/" className={styles.wordmark}>
+          <span className={styles.monogram} aria-hidden="true">
+            {PROFILE.monogram}
+          </span>
+          <span className={styles.name}>ERICK MWANGI</span>
+        </Link>
+
+        <div className={styles.actions}>
+          <nav className={styles.desktopNav} aria-label="Primary">
+            <ul className={styles.navList}>
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.matchPrefix === "/work"
+                    ? pathname.startsWith("/work")
+                    : pathname === item.matchPrefix;
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className={styles.navLink}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            className={styles.guideButton}
+            onClick={() => openGuide()}
+          >
+            Ask the guide
+          </button>
+
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
         </div>
-
-        <nav className={styles.desktopNav} aria-label="Primary">
-          <ul className={styles.navList}>
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname.startsWith(item.matchPrefix);
-              return (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className={styles.navLink}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
       </div>
 
       {menuOpen && (

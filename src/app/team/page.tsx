@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -44,17 +45,13 @@ const TEAM_STORIES = [
 export default function TeamPage() {
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>TEAM &amp; LEADERSHIP</p>
-        <h1 className={styles.title}>
-          <span>How work moves.</span>{" "}
-          <span className={styles.muted}>Ownership &amp; handoffs.</span>
-        </h1>
-        <p className={styles.lead}>
-          How individual engineering work connects to broader team delivery
-          across products and student organisations.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="TEAM & LEADERSHIP"
+        title="How work moves."
+        titleMuted="Ownership & handoffs."
+        lead="How individual engineering work connects to broader team delivery across products and student organisations."
+        backgroundImage="/assets/hero-workspace.jpg"
+      />
 
       <div className={styles.list}>
         {TEAM_STORIES.map((story) => (

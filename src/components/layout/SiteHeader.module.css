@@ -2,7 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--color-bg);
+  background-color: rgba(5, 5, 6, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: var(--border-width) solid var(--color-line);
 }
 
@@ -10,15 +12,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  height: var(--header-height);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
   gap: var(--space-4);
-  min-width: 0;
+  height: var(--header-height);
 }
 
 .wordmark {
@@ -31,6 +26,7 @@
   font-size: var(--text-supporting);
   color: var(--color-text);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .monogram {
@@ -48,28 +44,23 @@
   font-weight: 500;
 }
 
-/* Only show descriptor when ample desktop width exists (>= 1280px) */
-.descriptor {
-  display: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  color: var(--color-text-subtle);
+.name {
   white-space: nowrap;
 }
 
-@media (min-width: 80rem) {
-  .descriptor {
-    display: inline;
-  }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-shrink: 0;
 }
 
-/* Collapse desktop nav below 1100px so 721px and 1024px never wrap or collide */
 .desktopNav {
   display: none;
   align-items: center;
 }
 
-@media (min-width: 68.75rem) {
+@media (min-width: 48rem) {
   .desktopNav {
     display: flex;
   }
@@ -102,23 +93,55 @@
   border-bottom-color: var(--color-accent);
 }
 
-.menuButton {
+.guideButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.5rem;
-  padding: 0 1rem;
+  min-height: 2.375rem;
+  padding: 0 0.9rem;
   background-color: var(--color-surface);
   border: var(--border-width) solid var(--color-line-strong);
   border-radius: 9999px;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard);
+}
+
+.guideButton:hover {
+  border-color: var(--color-accent);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.375rem;
+  padding: 0 0.85rem;
+  background-color: transparent;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
   cursor: pointer;
 }
 
-@media (min-width: 68.75rem) {
+@media (min-width: 48rem) {
   .menuButton {
+    display: none;
+  }
+}
+
+@media (max-width: 26rem) {
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .guideButton {
     display: none;
   }
 }

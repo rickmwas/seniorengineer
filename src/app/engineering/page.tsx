@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
 import { DecisionRecordCard } from "@/components/evidence/DecisionRecordCard";
 import { HeroSystemPlate } from "@/components/evidence/HeroSystemPlate";
 import { SystemDiagram } from "@/components/evidence/SystemDiagram";
@@ -17,22 +18,13 @@ export default function EngineeringPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.headerSplit}>
-        <div className={styles.header}>
-          <p className={styles.eyebrow}>ENGINEERING</p>
-          <h1 className={styles.title}>
-            <span>System architecture.</span>{" "}
-            <span className={styles.muted}>Boundaries &amp; verification.</span>
-          </h1>
-          <p className={styles.lead}>
-            How client surfaces, offline queues, payment states, and security
-            boundaries are structured across projects.
-          </p>
-        </div>
-        <div className={styles.headerVisual}>
-          <HeroSystemPlate className={styles.sculptureImg} />
-        </div>
-      </header>
+      <PageHero
+        eyebrow="ENGINEERING"
+        title="System architecture."
+        titleMuted="Boundaries & verification."
+        lead="How client surfaces, offline queues, payment states, and security boundaries are structured across projects."
+        visual={<HeroSystemPlate className={styles.sculptureImg} />}
+      />
 
       {/* Exhibit 01: TotoAfya Sync & Surface Boundaries */}
       <section className={styles.section} aria-labelledby="exhibit-sync">

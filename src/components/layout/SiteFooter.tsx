@@ -1,7 +1,13 @@
+"use client";
+
+import Link from "next/link";
+import { useGuide } from "@/components/guide/GuideContext";
 import { PROFILE } from "@/content/profile";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
+  const { openGuide } = useGuide();
+
   const publicLinks = [
     PROFILE.links.email
       ? { label: "Email", href: `mailto:${PROFILE.links.email}` }
@@ -26,15 +32,23 @@ export function SiteFooter() {
           </p>
         </div>
 
-        {publicLinks.length > 0 && (
-          <nav aria-label="External profiles" className={styles.links}>
-            {publicLinks.map((item) => (
-              <a key={item.label} href={item.href} className={styles.link}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        )}
+        <nav aria-label="Contact and guide" className={styles.links}>
+          {publicLinks.map((item) => (
+            <a key={item.label} href={item.href} className={styles.link}>
+              {item.label}
+            </a>
+          ))}
+          <Link href="/about" className={styles.link}>
+            About
+          </Link>
+          <button
+            type="button"
+            className={styles.guideLink}
+            onClick={() => openGuide()}
+          >
+            Ask the guide
+          </button>
+        </nav>
       </div>
     </footer>
   );
