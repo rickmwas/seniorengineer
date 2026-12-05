@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import Image from "next/image";
 import Link from "next/link";
+import { HeroSystemPlate } from "@/components/evidence/HeroSystemPlate";
 import { StatusLabel } from "@/components/evidence/StatusLabel";
 import { SystemDiagram } from "@/components/evidence/SystemDiagram";
 import { LensSelector } from "@/components/lens/LensSelector";
@@ -112,14 +112,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 className={styles.portraitImage}
               />
             ) : (
-              <Image
-                src="/assets/hero-form.jpg"
-                alt=""
-                width={1408}
-                height={768}
-                priority
-                className={styles.heroSculpture}
-              />
+              <HeroSystemPlate className={styles.heroPlate} />
             )}
           </div>
         </div>
@@ -205,6 +198,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   <h3 className={styles.secondaryTitle}>{project.name}</h3>
                   <StatusLabel status={project.status} />
                 </div>
+
+                <div className={styles.cardMediaFrame}>
+                  <SystemDiagram
+                    projectId={project.id}
+                    className={styles.diagramSvg}
+                  />
+                </div>
+
                 <p className={styles.secondarySummary}>
                   {project.oneLineProblem}
                 </p>

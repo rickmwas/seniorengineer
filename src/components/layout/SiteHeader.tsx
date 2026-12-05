@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: "Engineering", href: "/engineering", matchPrefix: "/engineering" },
   { label: "Team", href: "/team", matchPrefix: "/team" },
   { label: "Notes", href: "/notes", matchPrefix: "/notes" },
+  { label: "OS Mode", href: "/os", matchPrefix: "/os" },
   { label: "Contact", href: "/about", matchPrefix: "/about" },
 ] as const;
 

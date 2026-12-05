@@ -40,9 +40,32 @@
   background-color: var(--color-surface);
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-panel);
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 68.75rem) {
+  .flagship {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.flagshipCopy {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.flagshipVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.cardVisual {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
 }
 
 .flagshipMeta {

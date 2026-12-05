@@ -1,0 +1,210 @@
+.desktop {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--header-height));
+  background-color: var(--color-bg);
+}
+
+.topPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--page-gutter);
+  background-color: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.panelLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sessionBadge {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text);
+}
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.panelBtn,
+.panelLink {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.panelBtn:hover,
+.panelLink:hover {
+  background-color: var(--color-surface-3);
+}
+
+/* Mobile full-screen app tabs (< 768px) */
+.mobileView {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+@media (min-width: 48rem) {
+  .mobileView {
+    display: none;
+  }
+}
+
+.mobileTabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-3) var(--page-gutter);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.mobileTab {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mobileTab[data-active="true"] {
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent-strong);
+}
+
+.mobileContent {
+  padding: var(--space-4) var(--page-gutter);
+  flex: 1;
+}
+
+/* Desktop window workspace (>= 768px) */
+.workspace {
+  display: none;
+  position: relative;
+  flex: 1;
+  min-height: 42rem;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 48rem) {
+  .workspace {
+    display: block;
+  }
+}
+
+.window {
+  position: absolute;
+  width: min(38rem, calc(100vw - 4rem));
+  max-height: 32rem;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface-2);
+  border-bottom: var(--border-width) solid var(--color-line);
+  cursor: grab;
+  user-select: none;
+}
+
+.titleBar:active {
+  cursor: grabbing;
+}
+
+.windowTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text);
+}
+
+.closeBtn {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  color: var(--color-text);
+  border-color: var(--color-line-strong);
+}
+
+.windowBody {
+  padding: var(--space-4);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: 9999px;
+}
+
+.dockBtn {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.dockBtn:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.dockBtn[data-open="true"] {
+  background-color: var(--color-surface-3);
+  color: var(--color-text);
+}

@@ -1,0 +1,58 @@
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 18rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: 1.5;
+}
+
+.output {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+}
+
+.promptLine {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.line {
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.promptLabel {
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StatusLabel } from "@/components/evidence/StatusLabel";
+import { SystemDiagram } from "@/components/evidence/SystemDiagram";
 import { PROJECTS } from "@/content/projects";
 import { filterPublicProjects } from "@/lib/briefing/visibility";
 import styles from "./page.module.css";
@@ -31,19 +32,25 @@ export default function WorkIndexPage() {
 
       {flagship && (
         <article className={styles.flagship}>
-          <div className={styles.flagshipMeta}>
-            <span className={styles.eyebrow}>FLAGSHIP</span>
-            <StatusLabel status={flagship.status} />
-          </div>
-          <h2 className={styles.flagshipTitle}>{flagship.name}</h2>
-          <p className={styles.flagshipSummary}>{flagship.summary}</p>
-          <p className={styles.roleLine}>{flagship.role}</p>
+          <div className={styles.flagshipCopy}>
+            <div className={styles.flagshipMeta}>
+              <span className={styles.eyebrow}>FLAGSHIP</span>
+              <StatusLabel status={flagship.status} />
+            </div>
+            <h2 className={styles.flagshipTitle}>{flagship.name}</h2>
+            <p className={styles.flagshipSummary}>{flagship.summary}</p>
+            <p className={styles.roleLine}>{flagship.role}</p>
 
-          <div className={styles.actions}>
-            <Link href={`/work/${flagship.id}`} className={styles.primaryPill}>
-              <span>View case study</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+            <div className={styles.actions}>
+              <Link href={`/work/${flagship.id}`} className={styles.primaryPill}>
+                <span>View case study</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.flagshipVisual}>
+            <SystemDiagram projectId={flagship.id} className={styles.cardVisual} />
           </div>
         </article>
       )}

@@ -1,0 +1,121 @@
+.screen {
+  min-height: calc(100dvh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--page-gutter);
+  background-color: var(--color-bg);
+}
+
+.panel {
+  width: 100%;
+  max-width: 62rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.topMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-subtle);
+}
+
+.webLink {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+}
+
+.subtitle {
+  max-width: 36rem;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 47.5rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.userCard {
+  text-align: left;
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+
+.userCard:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-line-strong);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.host {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  color: var(--color-text);
+}
+
+.uid {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text-subtle);
+}
+
+.role {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.goal {
+  font-size: var(--text-supporting);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.enterHint {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text);
+}

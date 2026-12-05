@@ -156,12 +156,10 @@
   border-radius: var(--radius-media);
 }
 
-.heroSculpture {
-  width: min(100%, 34rem);
+.heroPlate {
+  width: 100%;
+  max-width: 30rem;
   height: auto;
-  object-fit: contain;
-  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
 }
 
 /* 4-Column Hairline Pillar Strip */
@@ -350,6 +348,25 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.cardMediaFrame {
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-media);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+}
+
+.cardMediaImg {
+  width: min(100%, 16rem);
+  height: auto;
+  object-fit: contain;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 60%, transparent 100%);
 }
 
 .secondaryTitle {
