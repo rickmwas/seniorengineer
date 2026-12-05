@@ -1,0 +1,30 @@
+.frame {
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-media);
+  background-color: var(--color-surface-2);
+  padding: var(--space-6);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 38rem;
+}
+
+.title {
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  color: var(--color-text);
+}
+
+.todo {
+  font-size: var(--text-supporting);
+  color: var(--color-text-muted);
+}
+
+.safety {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-accent);
+}

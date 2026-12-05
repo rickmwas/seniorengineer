@@ -1,0 +1,167 @@
+/* Erick Mwangi portfolio — Monochrome Obsidian & Silver theme
+   Inspired by the visual restraint, two-tone white/silver typography,
+   and dark matte surface hierarchy in the reference screenshot. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg: #050506;
+  --color-surface: #0e0f12;
+  --color-surface-2: #15161a;
+  --color-surface-3: #1c1e24;
+
+  /* Text */
+  --color-text: #f5f5f7;
+  --color-text-muted: #8a8f98;
+  --color-text-subtle: #666b74;
+  --color-text-inverse: #050506;
+
+  /* Lines */
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.15);
+
+  /* Accent — Crisp White / Silver monochrome signal */
+  --color-accent: #f5f5f7;
+  --color-accent-strong: #ffffff;
+  --color-accent-hover: #e4e4e7;
+  --color-accent-soft: rgba(255, 255, 255, 0.06);
+  --color-on-accent: #050506;
+
+  /* Semantic states */
+  --color-success: #a3c9b4;
+  --color-warning: #d8be85;
+  --color-danger: #e28d93;
+  --color-focus: #f5f5f7;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-hero: clamp(2.5rem, 5.2vw, 4.35rem);
+  --text-h1: clamp(2.125rem, 4vw, 3.25rem);
+  --text-h2: clamp(1.625rem, 3vw, 2.375rem);
+  --text-h3: clamp(1.1875rem, 1.8vw, 1.5rem);
+  --text-body: 1rem;
+  --text-supporting: 0.9375rem;
+  --text-meta: 0.75rem;
+  --text-code: 0.8125rem;
+
+  --leading-tight: 1.06;
+  --leading-heading: 1.16;
+  --leading-body: 1.58;
+
+  --tracking-tight: -0.04em;
+  --tracking-heading: -0.028em;
+  --tracking-normal: 0;
+
+  /* Layout */
+  --content-max: 77.5rem;
+  --reading-max: 45rem;
+  --header-height: 4rem;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --grid-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --grid-columns: 12;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Geometry */
+  --radius-control: 6px;
+  --radius-media: 8px;
+  --radius-panel: 8px;
+  --border-width: 1px;
+  --shadow-none: none;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-normal: 220ms;
+  --motion-large: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+}
+
+code,
+pre,
+kbd,
+samp,
+[data-font="mono"] {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 68.75rem) {
+  :root {
+    --grid-columns: 8;
+    --page-gutter: 1.5rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  :root {
+    --grid-columns: 4;
+    --page-gutter: 1.25rem;
+    --header-height: 3.75rem;
+    --grid-gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

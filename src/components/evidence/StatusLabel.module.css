@@ -1,0 +1,14 @@
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.label[data-status="verified"] {
+  color: var(--color-success);
+}
+
+.label[data-status="in-progress"] {
+  color: var(--color-accent);
+}
